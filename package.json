@@ -87,7 +87,7 @@
     "jsdom": "31.0.1",
     "lint-staged": "17.6.3",
     "npm-run-all2": "9.1.0",
-    "playwright": "1.65.1",
+    "playwright": "1.65.2",
     "prettier": "3.10.2",
     "publint": "0.3.25",
     "size-limit": "14.3.0",
