@@ -1,36 +1,38 @@
 # Changelog
 
-## [8.0.2](https://github.com/remarkablemark/html-dom-parser/compare/v8.0.1...v8.0.2) (2026-08-13)
-
-
-### Bug Fixes
-
-* bundle ESM-only server deps into CJS build to avoid ERR_REQUIRE_ESM_RACE_CONDITION ([68e3f8f](https://github.com/remarkablemark/html-dom-parser/commit/68e3f8f24a94699b3e422e86e2fd45cd99ccaef6)), closes [#1551](https://github.com/remarkablemark/html-dom-parser/issues/1551)
-
-## [8.0.1](https://github.com/remarkablemark/html-dom-parser/compare/v8.0.0...v8.0.1) (2026-08-09)
-
-
-### Documentation
-
-* **readme:** add StackBlitz ([6256e22](https://github.com/remarkablemark/html-dom-parser/commit/6256e2224c9c6369f84dde7147bc6ff0cd965040))
-
-## [8.0.0](https://github.com/remarkablemark/html-dom-parser/compare/v7.1.0...v8.0.0) (2026-05-25)
-
-
-### ⚠ BREAKING CHANGES
-
-* **tsconfig:** build output now targets ES6 instead of ES5
-
-### Build System
-
-* **tsconfig:** change target from `es5` to `es6` ([d765720](https://github.com/remarkablemark/html-dom-parser/commit/d7657209d8e750b55d2002556d1dec142011152c))
-
-## [7.1.0](https://github.com/remarkablemark/html-dom-parser/compare/v7.0.1...v7.1.0) (2026-05-05)
-
+## [8.1.0](https://github.com/remarkablemark/html-dom-parser/compare/v8.0.2...v8.1.0) (2026-12-09)
 
 ### Features
 
-* **options:** add CSP support with `trustedTypePolicy` ([#1439](https://github.com/remarkablemark/html-dom-parser/issues/1439)) ([25da34e](https://github.com/remarkablemark/html-dom-parser/commit/25da34eb32b64d8a1409760d4b9d2eb21e746d27))
+- add `workerd` condition to `"."` export ([#1672](https://github.com/remarkablemark/html-dom-parser/issues/1672)) ([a5703e9](https://github.com/remarkablemark/html-dom-parser/commit/a5703e9fb2abe07f3c5a1180d99024c5b9b4cbe0)), closes [#1671](https://github.com/remarkablemark/html-dom-parser/issues/1671)
+
+## [8.0.2](https://github.com/remarkablemark/html-dom-parser/compare/v8.0.1...v8.0.2) (2026-08-13)
+
+### Bug Fixes
+
+- bundle ESM-only server deps into CJS build to avoid ERR_REQUIRE_ESM_RACE_CONDITION ([68e3f8f](https://github.com/remarkablemark/html-dom-parser/commit/68e3f8f24a94699b3e422e86e2fd45cd99ccaef6)), closes [#1551](https://github.com/remarkablemark/html-dom-parser/issues/1551)
+
+## [8.0.1](https://github.com/remarkablemark/html-dom-parser/compare/v8.0.0...v8.0.1) (2026-08-09)
+
+### Documentation
+
+- **readme:** add StackBlitz ([6256e22](https://github.com/remarkablemark/html-dom-parser/commit/6256e2224c9c6369f84dde7147bc6ff0cd965040))
+
+## [8.0.0](https://github.com/remarkablemark/html-dom-parser/compare/v7.1.0...v8.0.0) (2026-05-25)
+
+### ⚠ BREAKING CHANGES
+
+- **tsconfig:** build output now targets ES6 instead of ES5
+
+### Build System
+
+- **tsconfig:** change target from `es5` to `es6` ([d765720](https://github.com/remarkablemark/html-dom-parser/commit/d7657209d8e750b55d2002556d1dec142011152c))
+
+## [7.1.0](https://github.com/remarkablemark/html-dom-parser/compare/v7.0.1...v7.1.0) (2026-05-05)
+
+### Features
+
+- **options:** add CSP support with `trustedTypePolicy` ([#1439](https://github.com/remarkablemark/html-dom-parser/issues/1439)) ([25da34e](https://github.com/remarkablemark/html-dom-parser/commit/25da34eb32b64d8a1409760d4b9d2eb21e746d27))
 
 ## [7.0.1](https://github.com/remarkablemark/html-dom-parser/compare/v7.0.0...v7.0.1) (2026-04-07)
 
