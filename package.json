@@ -89,15 +89,15 @@
     "eslint-plugin-tsdoc": "0.5.4",
     "husky": "9.1.7",
     "jsdom": "31.0.1",
-    "lint-staged": "17.6.3",
+    "lint-staged": "17.7.0",
     "npm-run-all2": "9.1.0",
     "playwright": "1.65.2",
     "prettier": "3.10.2",
     "publint": "0.3.25",
     "size-limit": "14.3.0",
-    "tsdown": "0.23.8",
+    "tsdown": "0.23.9",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0",
+    "typescript-eslint": "8.75.0",
     "vitest": "5.1.2"
   },
   "files": [
