@@ -3,9 +3,16 @@ import { Comment, Element, ProcessingInstruction, Text } from 'domhandler';
 import type { DOMNode } from '../types';
 import { CASE_SENSITIVE_TAG_NAMES_MAP } from './constants';
 
+// The browser normalizes carriage returns to newlines when it parses HTML, so
+// they are swapped with a placeholder. The placeholder consists of whitespace
+// only because a carriage return can be anywhere in the markup (e.g., inside of
+// a tag or between table rows) and it must not change how the HTML is parsed.
+// It's random so that HTML cannot guess it (e.g., with `&#12;&#9;&#12;`).
 const CARRIAGE_RETURN = '\r';
 const CARRIAGE_RETURN_REGEX = new RegExp(CARRIAGE_RETURN, 'g');
-const CARRIAGE_RETURN_PLACEHOLDER = `__HTML_DOM_PARSER_CARRIAGE_RETURN_PLACEHOLDER_${Date.now().toString()}__`;
+const CARRIAGE_RETURN_PLACEHOLDER = `\f${Array.from({ length: 32 }, () =>
+  Math.random() < 0.5 ? '\t' : ' ',
+).join('')}\f`;
 const CARRIAGE_RETURN_PLACEHOLDER_REGEX = new RegExp(
   CARRIAGE_RETURN_PLACEHOLDER,
   'g',
@@ -25,9 +32,10 @@ function getCaseSensitiveTagName(tagName: string): string | undefined {
  * Formats DOM attributes to a hash map.
  *
  * @param attributes - List of attributes.
+ * @param isEscaped - Whether special characters were escaped before parsing.
  * @returns - Map of attribute name to value.
  */
-function formatAttributes(attributes: NamedNodeMap) {
+function formatAttributes(attributes: NamedNodeMap, isEscaped: boolean) {
   const map: Record<string, string> = {};
   let index = 0;
   const attributesLength = attributes.length;
@@ -35,7 +43,9 @@ function formatAttributes(attributes: NamedNodeMap) {
   // `NamedNodeMap` is array-like
   for (; index < attributesLength; index++) {
     const attribute = attributes[index];
-    map[attribute.name] = attribute.value;
+    map[attribute.name] = isEscaped
+      ? revertEscapedCharacters(attribute.value)
+      : attribute.value;
   }
 
   return map;
@@ -81,6 +91,7 @@ export function hasOpenTag(html: string, tagName: string): boolean {
     char === ' ' ||
     char === '\t' ||
     char === '\n' ||
+    char === '\f' ||
     char === '\r' ||
     char === '/'
   );
@@ -112,12 +123,14 @@ export function revertEscapedCharacters(text: string): string {
  * @param nodes - DOM nodes.
  * @param parent - Parent node.
  * @param directive - Directive.
+ * @param isEscaped - Whether special characters were escaped before parsing.
  * @returns - Nodes.
  */
 export function formatDOM(
   nodes: NodeList,
   parent: DOMNode | null = null,
   directive?: string,
+  isEscaped = true,
 ): DOMNode[] {
   const domNodes = [];
   let current;
@@ -126,6 +139,7 @@ export function formatDOM(
 
   for (; index < nodesLength; index++) {
     const node = nodes[index];
+    const value = node.nodeValue ?? '';
 
     // set the node data given the type
     switch (node.nodeType) {
@@ -135,7 +149,7 @@ export function formatDOM(
         // script, style, or tag
         current = new Element(
           tagName,
-          formatAttributes((node as HTMLElement).attributes),
+          formatAttributes((node as HTMLElement).attributes, isEscaped),
         );
 
         current.children = formatDOM(
@@ -144,6 +158,8 @@ export function formatDOM(
             ? (node as HTMLTemplateElement).content.childNodes
             : node.childNodes,
           current,
+          undefined,
+          isEscaped,
         );
 
         break;
@@ -151,11 +167,13 @@ export function formatDOM(
 
       /* v8 ignore start */
       case 3:
-        current = new Text(revertEscapedCharacters(node.nodeValue ?? ''));
+        current = new Text(isEscaped ? revertEscapedCharacters(value) : value);
         break;
 
       case 8:
-        current = new Comment(node.nodeValue ?? '');
+        current = new Comment(
+          isEscaped ? revertEscapedCharacters(value) : value,
+        );
         break;
       /* v8 ignore stop */
 
