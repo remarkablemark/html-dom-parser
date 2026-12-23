@@ -307,6 +307,10 @@ export default [
 
   // text with special characters
   {
+    name: '<body> after text that changes length when lowercased',
+    data: '<html><head><title>\u0130stanbul</title></head><body>foo</body></html>',
+  },
+  {
     name: 'text with carriage return',
     data: 'Hello\rWorld',
   },
