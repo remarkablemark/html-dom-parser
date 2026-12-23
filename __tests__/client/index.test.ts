@@ -1,4 +1,6 @@
 // @vitest-environment jsdom
+import type { Element } from 'domhandler';
+
 import htmlToDOM from '../../src/client/html-to-dom';
 import htmlCases from '../cases/html';
 import {
@@ -15,6 +17,23 @@ describe('client parser', () => {
   // @ts-expect-error argument of type is not assignable
   runTests(htmlToDOM, parseDOM, htmlCases);
   testCaseSensitiveTags(htmlToDOM);
+
+  it.each(['foo\r\nbar', 'foo\f\t\fbar'])(
+    'does not escape or revert characters of %j with trustedTypePolicy',
+    (text) => {
+      const html = `<p title="${text}">${text}<!--${text}--></p>`;
+      const trustedTypePolicy = { createHTML: vi.fn((input: string) => input) };
+      const [element] = htmlToDOM(html, { trustedTypePolicy }) as Element[];
+      const expected = text.replace('\r\n', '\n');
+
+      expect(trustedTypePolicy.createHTML).toHaveBeenCalledWith(html);
+      expect(element.attribs.title).toBe(expected);
+      expect(element.children).toMatchObject([
+        { data: expected },
+        { data: expected },
+      ]);
+    },
+  );
 
   if (isBrowser()) {
     describe('trustedTypePolicy', () => {

@@ -15,7 +15,7 @@ describe('client utilities', () => {
   describe('escapeSpecialCharacters', () => {
     it('escapes carriage return characters', () => {
       expect(escapeSpecialCharacters('Hello\rWorld')).to.match(
-        /^Hello__HTML_DOM_PARSER_CARRIAGE_RETURN_PLACEHOLDER_\d+__World$/,
+        /^Hello\f[\t ]{32}\fWorld$/,
       );
     });
 
@@ -30,22 +30,15 @@ describe('client utilities', () => {
     });
 
     it('handles multiple carriage returns', () => {
-      const escaped = escapeSpecialCharacters('Hello\rDear\rWorld');
-      const placeholders = escaped.match(
-        /__HTML_DOM_PARSER_CARRIAGE_RETURN_PLACEHOLDER_\d+__/g,
+      expect(escapeSpecialCharacters('Hello\rDear\rWorld')).to.match(
+        /^Hello(\f[\t ]{32}\f)Dear\1World$/,
       );
-
-      expect(escaped).to.match(
-        /^Hello__HTML_DOM_PARSER_CARRIAGE_RETURN_PLACEHOLDER_\d+__Dear__HTML_DOM_PARSER_CARRIAGE_RETURN_PLACEHOLDER_\d+__World$/,
-      );
-      expect(placeholders).to.have.length(2);
-      expect(placeholders?.[0]).to.equal(placeholders?.[1]);
     });
 
     it('only escapes carriage returns', () => {
       // `\n` and `\right` should not be affected
       expect(escapeSpecialCharacters('Hello\rWorld\n\right')).to.match(
-        /^Hello__HTML_DOM_PARSER_CARRIAGE_RETURN_PLACEHOLDER_\d+__World\n__HTML_DOM_PARSER_CARRIAGE_RETURN_PLACEHOLDER_\d+__ight$/,
+        /^Hello(\f[\t ]{32}\f)World\n\1ight$/,
       );
     });
   });
@@ -72,6 +65,15 @@ describe('client utilities', () => {
         revertEscapedCharacters(escapeSpecialCharacters('Hello\rDear\rWorld')),
       ).to.equal('Hello\rDear\rWorld');
     });
+
+    it.each(['\f', '\f\t\f', '\f \f', '\r\f\r', '\f\r\t\f\f \r\n'])(
+      'round-trips %j',
+      (text) => {
+        expect(revertEscapedCharacters(escapeSpecialCharacters(text))).to.equal(
+          text,
+        );
+      },
+    );
 
     it('only reverts escaped carriage returns', () => {
       // `\n` and `\right` should not be affected

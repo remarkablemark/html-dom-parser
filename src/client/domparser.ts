@@ -151,8 +151,11 @@ export default function domparser(
   html: string,
   trustedTypePolicy?: TrustedTypePolicy,
 ): NodeList {
-  // Escape special characters before parsing
-  html = escapeSpecialCharacters(html);
+  // Escape special characters before parsing unless there's a policy, which must
+  // see the same HTML that ends up in the DOM nodes
+  if (!trustedTypePolicy) {
+    html = escapeSpecialCharacters(html);
+  }
 
   const match = FIRST_TAG_REGEX.exec(html);
   const firstTagName = match?.[1]?.toLowerCase();

@@ -31,5 +31,6 @@ export default function HTMLDOMParser(
     domparser(html, options?.trustedTypePolicy),
     null,
     directive,
+    !options?.trustedTypePolicy,
   );
 }

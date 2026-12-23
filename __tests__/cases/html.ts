@@ -333,6 +333,38 @@ export default [
     data: '<span class="math">\\left(\\right)\\rD\\rightarrow\\reals\\ni</span>',
   },
   {
+    name: 'CRLF inside of tag',
+    data: '<div\r\n  class="foo"\r\n>bar</div>',
+  },
+  {
+    name: 'CRLF inside of void tag',
+    data: 'foo<br\r\n/>bar',
+  },
+  {
+    name: 'CRLF inside of attribute value',
+    data: '<div title="foo\r\nbar">baz</div>',
+  },
+  {
+    name: 'CRLF inside of comment',
+    data: '<!--foo\r\nbar-->',
+  },
+  {
+    name: 'CRLF between table elements',
+    data: '<table>\r\n<tbody>\r\n<tr>\r\n<td>foo</td>\r\n</tr>\r\n</tbody>\r\n</table>',
+  },
+  {
+    name: 'CRLF inside of <head>',
+    data: '<head>\r\n<title>foo</title>\r\n</head>',
+  },
+  {
+    name: 'whitespace character references',
+    data: '<div title="a&#12;&#9;&#12;b&#12; &#12;c">a&#12;&#9;&#12;b&#12; &#12;c</div>',
+  },
+  {
+    name: 'form feed',
+    data: '<div title="foo\fbar">baz\fqux</div>',
+  },
+  {
     name: 'LaTeX with carriage return',
     data: '<span class="math">\\left(\\right)\\rD\\rightarrow\\reals\\ni</span>\r\n',
   },
