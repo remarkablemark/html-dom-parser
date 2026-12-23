@@ -306,6 +306,27 @@ export default [
   },
 
   // text with special characters
+  // tag names prefixed with html, head, or body
+  {
+    name: 'custom element with <html> prefix',
+    data: '<html-viewer>foo</html-viewer>',
+  },
+  {
+    name: 'custom element with <head> prefix',
+    data: '<head-line>foo</head-line>',
+  },
+  {
+    name: 'custom element with <body> prefix',
+    data: '<body-text>foo</body-text>',
+  },
+  {
+    name: 'comment with <html>',
+    data: '<!-- <html> --><p>foo</p>',
+  },
+  {
+    name: 'comment with <body>',
+    data: 'foo<!-- <body> --><p>bar</p>',
+  },
   {
     name: 'text with carriage return',
     data: 'Hello\rWorld',
