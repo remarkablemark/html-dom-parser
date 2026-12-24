@@ -14,6 +14,10 @@ describe('hasOpenTag', () => {
     ['<head/>', 'head'],
     ['<html><head></head><body></body></html>', 'head'],
     ['<html><head></head><body></body></html>', 'body'],
+    // lowercasing \u0130 changes the length of the string
+    ['<title>\u0130stanbul</title><body>', 'body'],
+    // tag name is the prefix of an earlier tag name
+    ['<body-guard></body-guard><body>', 'body'],
   ])('returns true for %s with tag %s', (html, tagName) => {
     expect(hasOpenTag(html, tagName)).toBe(true);
   });
