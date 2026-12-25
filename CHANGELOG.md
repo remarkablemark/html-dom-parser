@@ -1,5 +1,13 @@
 # Changelog
 
+## [8.1.1](https://github.com/remarkablemark/html-dom-parser/compare/v8.1.0...v8.1.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **client:** do not mistake comments and custom elements for `<html>` ([#1692](https://github.com/remarkablemark/html-dom-parser/issues/1692)) ([f7b16f6](https://github.com/remarkablemark/html-dom-parser/commit/f7b16f613087a5e7c6bdd3962861d40eae530926))
+* **client:** find `<head>` and `<body>` after text that grows when lowercased ([#1691](https://github.com/remarkablemark/html-dom-parser/issues/1691)) ([61a0704](https://github.com/remarkablemark/html-dom-parser/commit/61a0704dd354a73cc0c66ff03e0ba5f47fb0614e))
+
 ## [8.1.0](https://github.com/remarkablemark/html-dom-parser/compare/v8.0.2...v8.1.0) (2026-12-09)
 
 ### Features
