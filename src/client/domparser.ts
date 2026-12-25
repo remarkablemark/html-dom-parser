@@ -5,7 +5,8 @@ import { escapeSpecialCharacters, hasOpenTag } from './utilities';
 const HTML = 'html';
 const HEAD = 'head';
 const BODY = 'body';
-const FIRST_TAG_REGEX = /<([a-zA-Z]+[0-9]?)/; // e.g., <h1>
+// matches a comment or an opening tag, and captures the tag name (e.g., <h1>)
+const COMMENT_OR_TAG_REGEX = /<!--(?:-?>|[^]*?(?:--!?>|$))|<([a-zA-Z][^\s/>]*)/;
 
 export function getHTMLForInnerHTML(
   html: string,
@@ -141,6 +142,24 @@ const createNodeList = () => document.createDocumentFragment().childNodes;
 /* v8 ignore stop */
 
 /**
+ * Gets the name of the first tag that's not inside of a comment.
+ *
+ * @param html - HTML string.
+ * @returns - Lowercase tag name.
+ */
+function getFirstTagName(html: string): string | undefined {
+  const regex = new RegExp(COMMENT_OR_TAG_REGEX, 'g');
+  let match = regex.exec(html);
+
+  // no tag name means that it's a comment
+  while (match && !match[1]) {
+    match = regex.exec(html);
+  }
+
+  return match?.[1].toLowerCase();
+}
+
+/**
  * Parses HTML string to DOM nodes.
  *
  * @param html - HTML markup.
@@ -154,8 +173,7 @@ export default function domparser(
   // Escape special characters before parsing
   html = escapeSpecialCharacters(html);
 
-  const match = FIRST_TAG_REGEX.exec(html);
-  const firstTagName = match?.[1]?.toLowerCase();
+  const firstTagName = getFirstTagName(html);
 
   switch (firstTagName) {
     case HTML: {
