@@ -27,7 +27,7 @@ export default defineConfig([
 
     languageOptions: {
       parserOptions: {
-        project: ['tsconfig.build.json', 'tsconfig.test.json'],
+        projectService: true,
         tsconfigRootDir: import.meta.dirname,
       },
     },
