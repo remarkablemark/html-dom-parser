@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsdown';
+import { defineConfig, type UserConfig } from 'tsdown';
 
 const bundleEntries = ['src/index.ts', 'src/client/html-to-dom.ts'];
 
@@ -13,7 +13,7 @@ const sharedConfig = {
   sourcemap: true,
   tsconfig: 'tsconfig.build.json',
   unbundle: true,
-};
+} satisfies UserConfig;
 
 const umdOutputOptions = {
   chunkFileNames: '[name]-[hash].js',
@@ -24,10 +24,16 @@ export default defineConfig([
   // cjs
   {
     ...sharedConfig,
-    cjsDefault: false,
+    dts: {
+      ...sharedConfig.dts,
+      cjsDefault: false,
+    },
     format: 'cjs',
     name: 'cjs',
     outDir: 'lib',
+    outputOptions: {
+      exports: 'named',
+    },
     deps: {
       alwaysBundle: [
         'domhandler',
