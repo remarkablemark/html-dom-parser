@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.1.2](https://github.com/remarkablemark/html-dom-parser/compare/v8.1.1...v8.1.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* **client:** only treat a leading `<!...>` as a directive ([#1697](https://github.com/remarkablemark/html-dom-parser/issues/1697)) ([b4b448a](https://github.com/remarkablemark/html-dom-parser/commit/b4b448abb66365bfdfe29e106c7fa37002b6e3cc))
+
 ## [8.1.1](https://github.com/remarkablemark/html-dom-parser/compare/v8.1.0...v8.1.1) (2026-12-25)
 
 
