@@ -280,6 +280,14 @@ export default [
     name: 'directive with html',
     data: '<!DOCTYPE html><html></html>',
   },
+  {
+    name: 'directive-like text in attribute value',
+    data: '<p title="<!x y>">hi</p>',
+  },
+  {
+    name: 'directive-like text in comment',
+    data: '<p>a<!-- <!x y> --></p>',
+  },
 
   // comment
   {
