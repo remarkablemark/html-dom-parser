@@ -2,7 +2,9 @@ import type { HTMLDOMParserOptions } from '../types';
 import domparser from './domparser';
 import { formatDOM } from './utilities';
 
-const DIRECTIVE_REGEX = /<(![a-zA-Z\s]+)>/; // e.g., <!doctype html>
+// only a directive at the start of the markup counts (e.g., <!doctype html>),
+// not text that merely looks like one inside an attribute value or comment
+const DIRECTIVE_REGEX = /^\s*<(![a-zA-Z\s]+)>/;
 
 /**
  * Parses HTML string to DOM nodes in browser.
