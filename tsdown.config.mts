@@ -3,10 +3,6 @@ import { defineConfig, type UserConfig } from 'tsdown';
 const bundleEntries = ['src/index.ts', 'src/client/html-to-dom.ts'];
 
 const sharedConfig = {
-  clean: false,
-  dts: {
-    sourcemap: true,
-  },
   entry: bundleEntries,
   failOnWarn: true,
   root: 'src',
@@ -16,7 +12,6 @@ const sharedConfig = {
 } satisfies UserConfig;
 
 const umdOutputOptions = {
-  chunkFileNames: '[name]-[hash].js',
   entryFileNames: '[name].js',
 };
 
@@ -25,7 +20,6 @@ export default defineConfig([
   {
     ...sharedConfig,
     dts: {
-      ...sharedConfig.dts,
       cjsDefault: false,
     },
     format: 'cjs',
@@ -47,7 +41,6 @@ export default defineConfig([
     },
     outExtensions() {
       return {
-        dts: '.d.ts',
         js: '.js',
       };
     },
@@ -59,12 +52,6 @@ export default defineConfig([
     format: 'esm',
     name: 'esm',
     outDir: 'esm',
-    outExtensions() {
-      return {
-        dts: '.d.mts',
-        js: '.mjs',
-      };
-    },
   },
 
   // umd
@@ -80,7 +67,6 @@ export default defineConfig([
     format: 'umd',
     globalName: 'HTMLDOMParser',
     name: 'umd',
-    outDir: 'dist',
     outputOptions: umdOutputOptions,
     platform: 'browser',
     sourcemap: true,
@@ -101,7 +87,6 @@ export default defineConfig([
     globalName: 'HTMLDOMParser',
     minify: true,
     name: 'umd-min',
-    outDir: 'dist',
     outputOptions: umdOutputOptions,
     platform: 'browser',
     sourcemap: true,
