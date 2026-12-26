@@ -37,7 +37,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "npm run clean && tsdown",
+    "build": "tsdown",
     "clean": "rm -rf .nyc_output .vitest coverage dist esm lib",
     "lint": "eslint .",
     "lint:fix": "npm run lint -- --fix",
@@ -73,7 +73,6 @@
     "htmlparser2": "12.0.0"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "0.18.6",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@eslint/js": "10.0.1",
@@ -95,7 +94,7 @@
     "prettier": "3.10.3",
     "publint": "0.3.25",
     "size-limit": "14.3.0",
-    "tsdown": "0.23.12",
+    "tsdown": "0.23.13",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0",
     "vitest": "5.1.2"
